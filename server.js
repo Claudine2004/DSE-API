@@ -1,32 +1,17 @@
-// creating express server
+import express from "express";
+import cors from "cors";
+import dotenv from "dotenv";
 
-const express = require('express');
-const dotenv = require('dotenv');
-const app = express();
-// even file config
-
-const {db} = require('./config/db.js');
+import authRoutes from "./routes/authRoutes.js";
+import itemRoutes from "./routes/itemRoutes.js";
 
 dotenv.config();
+const app = express();
+app.use(cors());
+app.use(express.json());
+//rotes
+app.use("/api/items", itemRoutes);
+app.use("/api/auth", authRoutes);
+const PORT = process.env.PORT || 5000;
 
-// getting database connection
-
-db.getConnection((err)=>{
-    if(err){
-        console.log("Database connection failed", err);
-    } else{
-        console.log("Database connected successfully");
-    }
-});
-// routes
-app.get('/', (req, res) => {
-    res.send("Welcome to DSE Backend API")
-})
-
-
-// app listening port
-
-const PORT= process.env.PORT || 3000;
-app.listen(PORT,()=>{
-    console.log(`server is running on port ${PORT}`)
-});
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
